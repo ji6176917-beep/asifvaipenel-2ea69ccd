@@ -1,0 +1,1 @@
+ALTER TABLE public.site_settings ADD COLUMN IF NOT EXISTS p2p_auto boolean NOT NULL DEFAULT false;

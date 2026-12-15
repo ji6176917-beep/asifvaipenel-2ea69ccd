@@ -558,7 +558,10 @@
     "Frequently Asked Questions": "সচরাচর জিজ্ঞাস্য প্রশ্নাবলী",
     "Tap the browser menu": "ব্রাউজারের মেনুতে চাপ দিন",
     "Choose Install app or Add to Home screen": "Install app বা Add to Home screen বেছে নিন",
-    "Tap Install to confirm": "নিশ্চিত করতে Install চাপুন"
+    "Tap Install to confirm": "নিশ্চিত করতে Install চাপুন",
+    "Send money to the number below, then submit the Transaction ID — our team will add your balance shortly.": "নিচের নম্বরে টাকা পাঠান, তারপর ট্রানজেকশন আইডি জমা দিন — আমাদের টিম দ্রুত আপনার ব্যালেন্স যোগ করে দেবে।",
+    "Send the amount to the bKash, Nagad or Rocket number shown": "দেখানো বিকাশ, নগদ বা রকেট নম্বরে টাকা পাঠান",
+    "Our team checks the payment and adds your balance": "আমাদের টিম পেমেন্ট যাচাই করে আপনার ব্যালেন্স যোগ করে দেবে"
   },
   "hi": {
     "API Policy": "API पॉलिसी",
@@ -1119,7 +1122,10 @@
     "Frequently Asked Questions": "अक्सर पूछे जाने वाले सवाल",
     "Tap the browser menu": "ब्राउज़र मेनू पर टैप करें",
     "Choose Install app or Add to Home screen": "इंस्टॉल ऐप या होम स्क्रीन पर जोड़ें चुनें",
-    "Tap Install to confirm": "पुष्टि के लिए इंस्टॉल पर टैप करें"
+    "Tap Install to confirm": "पुष्टि के लिए इंस्टॉल पर टैप करें",
+    "Send money to the number below, then submit the Transaction ID — our team will add your balance shortly.": "नीचे दिए गए नंबर पर पैसे भेजें, फिर ट्रांज़ैक्शन आईडी जमा करें — हमारी टीम जल्द ही आपका बैलेंस जोड़ देगी।",
+    "Send the amount to the bKash, Nagad or Rocket number shown": "दिखाए गए bKash, Nagad या Rocket नंबर पर राशि भेजें",
+    "Our team checks the payment and adds your balance": "हमारी टीम भुगतान जाँचकर आपका बैलेंस जोड़ देगी"
   },
   "pt-BR": {
     "API Policy": "Política de API",
@@ -1680,7 +1686,10 @@
     "Frequently Asked Questions": "Perguntas frequentes",
     "Tap the browser menu": "Toque no menu do navegador",
     "Choose Install app or Add to Home screen": "Escolha Instalar app ou Adicionar à tela inicial",
-    "Tap Install to confirm": "Toque em Instalar para confirmar"
+    "Tap Install to confirm": "Toque em Instalar para confirmar",
+    "Send money to the number below, then submit the Transaction ID — our team will add your balance shortly.": "Envie o dinheiro para o número abaixo e depois informe o ID da transação — nossa equipe adicionará seu saldo em breve.",
+    "Send the amount to the bKash, Nagad or Rocket number shown": "Envie o valor para o número bKash, Nagad ou Rocket exibido",
+    "Our team checks the payment and adds your balance": "Nossa equipe confere o pagamento e adiciona seu saldo"
   },
   "id": {
     "API Policy": "Kebijakan API",
@@ -2241,7 +2250,10 @@
     "Frequently Asked Questions": "Pertanyaan yang sering diajukan",
     "Tap the browser menu": "Ketuk menu browser",
     "Choose Install app or Add to Home screen": "Pilih Instal aplikasi atau Tambahkan ke layar utama",
-    "Tap Install to confirm": "Ketuk Instal untuk konfirmasi"
+    "Tap Install to confirm": "Ketuk Instal untuk konfirmasi",
+    "Send money to the number below, then submit the Transaction ID — our team will add your balance shortly.": "Kirim uang ke nomor di bawah, lalu masukkan ID Transaksi — tim kami akan segera menambahkan saldo Anda.",
+    "Send the amount to the bKash, Nagad or Rocket number shown": "Kirim jumlahnya ke nomor bKash, Nagad, atau Rocket yang ditampilkan",
+    "Our team checks the payment and adds your balance": "Tim kami memeriksa pembayaran dan menambahkan saldo Anda"
   },
   "tr": {
     "API Policy": "API Politikası",
@@ -2802,7 +2814,10 @@
     "Frequently Asked Questions": "Sıkça sorulan sorular",
     "Tap the browser menu": "Tarayıcı menüsüne dokunun",
     "Choose Install app or Add to Home screen": "Uygulamayı yükle veya Ana ekrana ekle'yi seçin",
-    "Tap Install to confirm": "Onaylamak için Yükle'ye dokunun"
+    "Tap Install to confirm": "Onaylamak için Yükle'ye dokunun",
+    "Send money to the number below, then submit the Transaction ID — our team will add your balance shortly.": "Aşağıdaki numaraya para gönderin, ardından İşlem Kimliğini girin — ekibimiz bakiyenizi kısa sürede ekleyecek.",
+    "Send the amount to the bKash, Nagad or Rocket number shown": "Tutarı gösterilen bKash, Nagad veya Rocket numarasına gönderin",
+    "Our team checks the payment and adds your balance": "Ekibimiz ödemeyi kontrol eder ve bakiyenizi ekler"
   },
   "ar": {
     "API Policy": "سياسة API",
@@ -3363,7 +3378,10 @@
     "Frequently Asked Questions": "الأسئلة الشائعة",
     "Tap the browser menu": "اضغط على قائمة المتصفح",
     "Choose Install app or Add to Home screen": "اختر تثبيت التطبيق أو الإضافة إلى الشاشة الرئيسية",
-    "Tap Install to confirm": "اضغط تثبيت للتأكيد"
+    "Tap Install to confirm": "اضغط تثبيت للتأكيد",
+    "Send money to the number below, then submit the Transaction ID — our team will add your balance shortly.": "أرسل المبلغ إلى الرقم أدناه، ثم أدخل رقم المعاملة — سيضيف فريقنا رصيدك قريبًا.",
+    "Send the amount to the bKash, Nagad or Rocket number shown": "أرسل المبلغ إلى رقم bKash أو Nagad أو Rocket المعروض",
+    "Our team checks the payment and adds your balance": "يتحقق فريقنا من الدفع ويضيف رصيدك"
   },
   "fa": {
     "API Policy": "سیاست API",
@@ -3924,6 +3942,9 @@
     "Frequently Asked Questions": "سوالات متداول",
     "Tap the browser menu": "روی منوی مرورگر بزنید",
     "Choose Install app or Add to Home screen": "نصب برنامه یا افزودن به صفحه اصلی را انتخاب کنید",
-    "Tap Install to confirm": "برای تأیید روی نصب بزنید"
+    "Tap Install to confirm": "برای تأیید روی نصب بزنید",
+    "Send money to the number below, then submit the Transaction ID — our team will add your balance shortly.": "مبلغ را به شماره زیر ارسال کنید، سپس شناسه تراکنش را وارد کنید — تیم ما به‌زودی موجودی شما را اضافه می‌کند.",
+    "Send the amount to the bKash, Nagad or Rocket number shown": "مبلغ را به شماره bKash، Nagad یا Rocket نمایش‌داده‌شده ارسال کنید",
+    "Our team checks the payment and adds your balance": "تیم ما پرداخت را بررسی کرده و موجودی شما را اضافه می‌کند"
   }
 }

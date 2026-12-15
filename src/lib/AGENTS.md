@@ -1,2 +1,3 @@
 - Customer refills use provider `refill` via refill.functions.ts with server-side checks. Why: no upstream key exposure.
 - Admin simulated growth lives only in growth-sim.server.ts (ENABLED flag), merged into admin user list/stats at read time. Why: no stored rows, instant off switch.
+- BDT P2P mode comes from site_settings.p2p_auto via src/lib/p2p-mode.ts: off = manual create_deposit + admin review, on = Paymently checkout; startAutoPayment enforces it server-side. Why: admin switches the gateway without code changes.

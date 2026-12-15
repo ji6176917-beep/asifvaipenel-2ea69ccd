@@ -1,6 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware'
+import { p2pAutoOn } from './p2p-mode'
 
 export const submitCustomerOrder = createServerFn({ method: 'POST' })
   .middleware([requireSupabaseAuth])
@@ -36,11 +37,13 @@ export const startAutoPayment = createServerFn({ method: 'POST' })
     if (!/^(https:\/\/|http:\/\/localhost)/.test(data.origin)) return { url: null, error: 'INVALID_ORIGIN' }
     const [{ data: m }, { data: s }, { data: p }] = await Promise.all([
       context.supabase.from('payment_methods').select('id, kind, min_amount, max_amount, active, deleted_at').eq('id', data.methodId).maybeSingle(),
-      context.supabase.from('site_settings').select('bdt_rate, deposit_min, deposit_max').eq('id', 1).maybeSingle(),
+      context.supabase.from('site_settings').select('bdt_rate, deposit_min, deposit_max, p2p_auto').eq('id', 1).maybeSingle(),
       context.supabase.from('profiles').select('full_name, username, email, banned').eq('id', context.userId).maybeSingle(),
     ])
     if (!m || m.kind !== 'p2p' || !m.active || m.deleted_at) return { url: null, error: 'METHOD_UNAVAILABLE' }
     if (!s || !p || p.banned) return { url: null, error: 'ACCOUNT_SUSPENDED' }
+    // Manual mode: the hosted gateway stays off until the admin turns it on.
+    if (!p2pAutoOn(s)) return { url: null, error: 'METHOD_UNAVAILABLE' }
     const usd = Math.round(data.amount * 100) / 100
     if (usd < Math.max(Number(m.min_amount), Number(s.deposit_min)) || usd > Math.min(Number(m.max_amount), Number(s.deposit_max))) return { url: null, error: 'AMOUNT_OUT_OF_RANGE' }
     const email = p.email || (context.claims as { email?: string }).email || `${p.username}@apexsmmworld.com`

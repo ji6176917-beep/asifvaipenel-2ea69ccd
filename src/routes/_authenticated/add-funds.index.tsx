@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { settingsQuery } from "@/lib/queries";
+import { p2pAutoOn } from "@/lib/p2p-mode";
 import { MethodLogo, TelegramIcon, WhatsAppIcon } from "@/lib/brand";
 import { SupportAdminButton } from "@/components/SupportAdmin";
 import { friendlyError, money, newIdemKey, whatsappUrl } from "@/lib/format";
@@ -129,6 +130,8 @@ function AddFunds() {
     setAutoBusy(false);
   };
 
+  const p2pAuto = p2pAutoOn(s);
+  const isAuto = m?.kind === "p2p" && p2pAuto;
   const rate = Number(s?.bdt_rate ?? 130);
   const amt = Number(amount || 0);
   const minA = Math.max(Number(m?.min_amount ?? 0), Number(s?.deposit_min ?? 0));
@@ -176,7 +179,7 @@ function AddFunds() {
     const auto = (data as { autoStatus?: string }).autoStatus;
     if (auto === "approved") toast.success(tr("Payment verified — balance added instantly"));
     else if (auto === "rejected") toast.error(tr("Payment could not be verified — request rejected"));
-    else if (auto === "pending") toast.info(tr("Verifying your payment — balance will be added automatically within a few minutes"));
+    else if (auto === "pending") toast.info(m.kind === "p2p" ? tr("Your request is pending admin approval.") : tr("Verifying your payment — balance will be added automatically within a few minutes"));
     setDoneStatus(auto ?? "pending");
     if (auto === "approved") void qc.invalidateQueries();
     setDone((data as { code: string }).code);
@@ -236,7 +239,7 @@ function AddFunds() {
             <span className="funds-pay-banner-logo">{group === "binance" ? <SiBinance aria-hidden /> : group === "usdt" ? <SiTether aria-hidden /> : <span aria-hidden>৳</span>}</span>
             <div className="min-w-0 flex-1">
               <h2>{group === "binance" ? tr("Binance Pay") : group === "usdt" ? "USDT" : tr("BDT P2P")}</h2>
-              <p>{group === "p2p" ? tr("Pay securely with bKash, Nagad or Rocket — balance is added automatically.") : tr("Send the payment, then enter the Transaction ID — balance is added automatically.")}</p>
+              <p>{group === "p2p" ? (p2pAuto ? tr("Pay securely with bKash, Nagad or Rocket — balance is added automatically.") : tr("Send money to the number below, then submit the Transaction ID — our team will add your balance shortly.")) : tr("Send the payment, then enter the Transaction ID — balance is added automatically.")}</p>
             </div>
             {group === "p2p" ? <div className="funds-pay-banner-logos">{p2p.slice(0, 3).map((x) => <span key={x.id}><DepositMethodLogo name={x.name} kind="p2p" logo={x.logo_url} className="h-9 w-14" /></span>)}</div> : <img src={cryptoPayArt} alt="" width={520} height={520} className="funds-pay-banner-art" />}
           </div>
@@ -244,12 +247,12 @@ function AddFunds() {
             <h3>{tr("How it works")}</h3>
             <ol>
               {(group === "p2p"
-                ? [tr("Enter the amount you want to add"), tr("Tap Pay Now and pay with bKash, Nagad or Rocket"), tr("Balance is added to your wallet automatically")]
+                ? (p2pAuto ? [tr("Enter the amount you want to add"), tr("Tap Pay Now and pay with bKash, Nagad or Rocket"), tr("Balance is added to your wallet automatically")] : [tr("Send the amount to the bKash, Nagad or Rocket number shown"), tr("Paste the Transaction ID and tap Add Funds"), tr("Our team checks the payment and adds your balance")])
                 : [tr("Copy the ID or address above and send the payment"), tr("Paste the Transaction ID and tap Add Funds"), tr("Balance is added to your wallet automatically")]
               ).map((t, i) => <li key={i}><span>{i + 1}</span>{t}</li>)}
             </ol>
           </div>); return (<div className="funds-pay-layout"><div className="funds-pay-main">
-          {group !== "p2p" && (methods?.filter((x) => x.kind === group).length ?? 0) > 1 && (
+          {(group !== "p2p" || !p2pAuto) && (methods?.filter((x) => x.kind === group).length ?? 0) > 1 && (
             <div className="mb-5 grid grid-cols-3 gap-2">
               {methods?.filter((x) => x.kind === group).map((x) => (
                 <Button variant="outline" key={x.id} onClick={() => { setM(x); requestAnimationFrame(() => document.getElementById("amt")?.scrollIntoView({ behavior: "smooth", block: "center" })); }} aria-pressed={m?.id === x.id} className={`funds-net-card h-auto min-w-0 flex-col gap-1.5 overflow-hidden whitespace-normal p-2 sm:p-3 ${m?.id === x.id ? "is-active" : ""}`}>
@@ -261,8 +264,8 @@ function AddFunds() {
           )}
 
           {m && (
-            <form onSubmit={m.kind === "p2p" ? (e) => { e.preventDefault(); payAuto(); } : submit} className="space-y-4">
-              {m.kind !== "p2p" && <>
+            <form onSubmit={isAuto ? (e) => { e.preventDefault(); payAuto(); } : submit} className="space-y-4">
+              {!isAuto && <>
               <div className={`funds-account-card funds-account-card--${m.kind} flex items-center gap-3 p-4`}>
                 <DepositMethodLogo name={m.name} kind={m.kind} logo={m.logo_url} className="h-12 w-12 shrink-0" />
                 <div className="min-w-0 flex-1 overflow-hidden">
@@ -285,7 +288,7 @@ function AddFunds() {
                   <div className="text-gradient font-display text-4xl font-extrabold">৳{(Math.round(amt * rate * 100) / 100).toFixed(2)}</div>
                                   </div>
               )}
-              {m.kind === "p2p" ? (
+              {isAuto ? (
                 <>
                   <Button type="submit" disabled={autoBusy} className="btn-glow h-auto w-full gap-2 !py-5 text-lg">
                     {autoBusy ? <Spinner /> : <Zap className="h-5 w-5" aria-hidden />} {tr("Pay Now")}
@@ -325,7 +328,7 @@ function AddFunds() {
           {doneStatus === "approved" ? <CheckCircle2 className="mx-auto h-14 w-14 text-success" /> : doneStatus === "rejected" ? <XCircle className="mx-auto h-14 w-14 text-destructive" /> : <Clock className="mx-auto h-14 w-14 text-warning" />}
           <DialogTitle className="text-gradient text-2xl">{doneStatus === "approved" ? tr("Payment Verified – Balance Added") : doneStatus === "rejected" ? tr("Payment Could Not Be Verified") : tr("Add Funds Submitted – Pending")}</DialogTitle>
           {done && <Copyable value={done} className="mx-auto text-lg font-bold" />}
-          <p className="text-sm text-muted-foreground">{doneStatus === "approved" ? tr("Your payment was verified automatically and the balance has been added to your account.") : doneStatus === "rejected" ? tr("We could not match this transaction. Please check the Transaction ID or contact support.") : tr("Your payment is being verified — balance will be added automatically within a few minutes.")}</p>
+          <p className="text-sm text-muted-foreground">{doneStatus === "approved" ? tr("Your payment was verified automatically and the balance has been added to your account.") : doneStatus === "rejected" ? tr("We could not match this transaction. Please check the Transaction ID or contact support.") : m?.kind === "p2p" ? tr("Your request is pending admin approval.") : tr("Your payment is being verified — balance will be added automatically within a few minutes.")}</p>
           <div className="mt-2 grid gap-2">
             <Link to="/" className="btn-glow">{tr("Go to Home")}</Link>
             {s?.telegram && <SupportAdminButton className="btn-ghost-glow"><TelegramIcon className="h-4 w-4" /> {tr("Support Admin")}</SupportAdminButton>}

@@ -1,0 +1,1 @@
+GRANT SELECT (p2p_auto) ON public.site_settings TO anon, authenticated;

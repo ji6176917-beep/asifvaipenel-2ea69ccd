@@ -358,6 +358,20 @@
       "when": 1794987252981,
       "tag": "0050_guard_unorderable_provider_placeholder_prices",
       "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1797346122763,
+      "tag": "0051_p2p_auto_switch",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1797346174837,
+      "tag": "0052_p2p_auto_switch_read",
+      "breakpoints": true
     }
   ]
 }

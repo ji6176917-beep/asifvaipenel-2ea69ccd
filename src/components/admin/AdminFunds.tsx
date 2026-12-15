@@ -235,12 +235,12 @@ function Methods() {
 function GlobalSettings({ s }: { s: MethodData["settings"] }) {
   const save = useServerFn(adminSaveFundSettings);
   const qc = useQueryClient();
-  const [f, setF] = useState({ bdt_rate: String(s.bdt_rate), deposit_min: String(s.deposit_min), deposit_max: String(s.deposit_max), require_screenshot: s.require_screenshot });
+  const [f, setF] = useState({ bdt_rate: String(s.bdt_rate), deposit_min: String(s.deposit_min), deposit_max: String(s.deposit_max), require_screenshot: s.require_screenshot, p2p_auto: s.p2p_auto });
   const [busy, setBusy] = useState(false);
   const go = async () => {
     setBusy(true);
     try {
-      await save({ data: { bdt_rate: Number(f.bdt_rate), deposit_min: Number(f.deposit_min), deposit_max: Number(f.deposit_max), require_screenshot: f.require_screenshot } });
+      await save({ data: { bdt_rate: Number(f.bdt_rate), deposit_min: Number(f.deposit_min), deposit_max: Number(f.deposit_max), require_screenshot: f.require_screenshot, p2p_auto: f.p2p_auto } });
       toast.success("Settings saved"); qc.invalidateQueries({ queryKey: ["admin-methods"] });
     } catch { toast.error("Check the values — max must be at least min"); }
     finally { setBusy(false); }
@@ -255,6 +255,12 @@ function GlobalSettings({ s }: { s: MethodData["settings"] }) {
             <input id={`gs-${k}`} type="number" step="0.01" className={inputCls} value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} />
           </div>
         ))}
+      </div>
+      <div className="mt-3 rounded-2xl bg-accent/60 p-3">
+        <label className="flex items-center gap-2 text-sm font-semibold">
+          <Switch aria-label="BDT P2P automatic payment" checked={f.p2p_auto} onCheckedChange={(v) => setF({ ...f, p2p_auto: v })} /> BDT P2P automatic payment (Paymently API)
+        </label>
+        <p className="mt-1 text-xs text-muted-foreground">{f.p2p_auto ? "On — customers pay through the Paymently gateway and balance is added automatically." : "Off — manual: customers send money to your bKash/Nagad/Rocket number, submit the Transaction ID, and you approve it in Requests."} Press Save to apply.</p>
       </div>
       <div className="mt-3 flex items-center justify-between gap-3">
         <label className="flex items-center gap-2 text-sm">

@@ -76,7 +76,7 @@ export const adminListMethods = createServerFn({ method: "POST" }).handler(async
   const { db } = await ctx();
   const [{ data: methods, error }, { data: set }] = await Promise.all([
     db.from("payment_methods").select("*").is("deleted_at", null).order("sort"),
-    db.from("site_settings").select("bdt_rate, deposit_min, deposit_max, require_screenshot").eq("id", 1).single(),
+    db.from("site_settings").select("bdt_rate, deposit_min, deposit_max, require_screenshot, p2p_auto").eq("id", 1).single(),
   ]);
   if (error) throw new Error(error.message);
   return { methods: methods ?? [], settings: set! };
@@ -151,11 +151,11 @@ export const adminUploadLogo = createServerFn({ method: "POST" })
 export const adminSaveFundSettings = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({
     bdt_rate: z.number().min(1).max(10000), deposit_min: z.number().min(0).max(1_000_000),
-    deposit_max: z.number().min(0).max(1_000_000), require_screenshot: z.boolean(),
+    deposit_max: z.number().min(0).max(1_000_000), require_screenshot: z.boolean(), p2p_auto: z.boolean(),
   }).refine((v) => v.deposit_max >= v.deposit_min, { message: "Max must be ≥ min" }).parse(d))
   .handler(async ({ data }) => {
     const { s, db } = await ctx();
-    const { data: before } = await db.from("site_settings").select("bdt_rate, deposit_min, deposit_max, require_screenshot").eq("id", 1).single();
+    const { data: before } = await db.from("site_settings").select("bdt_rate, deposit_min, deposit_max, require_screenshot, p2p_auto").eq("id", 1).single();
     const { error } = await db.from("site_settings").update(data).eq("id", 1);
     if (error) throw new Error(error.message);
     await s.logAdmin("fund_settings_updated", {}, before, data);
