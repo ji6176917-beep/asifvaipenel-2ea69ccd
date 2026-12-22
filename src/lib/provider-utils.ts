@@ -87,6 +87,15 @@ export function normalizeProviderServices(input: unknown) {
   return { rows, skipped }
 }
 
+/** Providers list notice/advert entries with dummy prices (e.g. 99999999); a real service never costs this much per unit. */
+export const MAX_PROVIDER_RATE = 10000
+
+/** Drops placeholder-priced entries so one dummy row can never block the price update of every real service. */
+export function withoutPlaceholderRates<T extends { rate: number }>(rows: T[]) {
+  const kept = rows.filter((r) => r.rate <= MAX_PROVIDER_RATE)
+  return { rows: kept, dropped: rows.length - kept.length }
+}
+
 export function providerOrderStatus(status: string, quantity: number, remains: unknown) {
   const value = status.toLowerCase().replace(/[ _-]/g, '')
   if (value === 'completed') return { status: 'completed' as const, delivered: quantity }

@@ -1,4 +1,4 @@
-import { normalizeProviderServices, providerOrderStatus, validateProviderUrl } from './provider-utils'
+import { normalizeProviderServices, providerOrderStatus, validateProviderUrl, withoutPlaceholderRates } from './provider-utils'
 
 export class ProviderError extends Error {
   constructor(message: string, readonly refused: boolean) { super(message) }
@@ -57,11 +57,11 @@ export async function syncProvider(id: string) {
   if (error || !provider) throw new Error('প্রোভাইডার পাওয়া যায়নি')
   const { rows: rawRows, skipped } = normalizeProviderServices(await providerRequest(provider, { action: 'services' }))
   const fx = await providerUsdRate(provider)
-  const rows = fx.rate === 1 ? rawRows : rawRows.map((r) => ({ ...r, rate: Math.ceil((r.rate / fx.rate) * 10000) / 10000 }))
+  const { rows, dropped } = withoutPlaceholderRates(fx.rate === 1 ? rawRows : rawRows.map((r) => ({ ...r, rate: Math.ceil((r.rate / fx.rate) * 10000) / 10000 })))
   await db.from('service_providers').update({ currency: fx.currency, usd_rate: fx.rate }).eq('id', id)
   const { data: count, error: syncError } = await db.rpc('sync_provider_catalog', { _provider: id, _rows: rows })
   if (syncError) throw new Error('সার্ভিস সংরক্ষণ করা যায়নি')
-  return { count: count ?? 0, skipped }
+  return { count: count ?? 0, skipped: skipped + dropped }
 }
 
 /** Claim before external spending. Ambiguous failures never automatically re-send. */

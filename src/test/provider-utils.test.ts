@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { markedUpRate, normalizeProviderServices, providerOrderStatus, validateProviderUrl, providerServiceAvailable } from '@/lib/provider-utils'
+import { withoutPlaceholderRates, markedUpRate, normalizeProviderServices, providerOrderStatus, validateProviderUrl, providerServiceAvailable } from '@/lib/provider-utils'
 
 describe('provider business rules', () => {
+  it('drops a 99999999 notice entry and keeps the real 2.1489 service', () => {
+    expect(withoutPlaceholderRates([{ service: '7314', rate: 99999999 }, { service: '6118', rate: 2.1489 }])).toEqual({ rows: [{ service: '6118', rate: 2.1489 }], dropped: 1 })
+  })
   it('keeps a completed provider order completed', () => { expect(providerOrderStatus('Completed', 100, 0)).toEqual({ status: 'completed', delivered: 100 }) })
   it('keeps a processing provider order processing', () => { expect(providerOrderStatus('In progress', 100, 100)?.status).toBe('processing') })
   it('keeps a canceled provider order canceled', () => { expect(providerOrderStatus('Canceled', 100, 100)?.status).toBe('canceled') })
